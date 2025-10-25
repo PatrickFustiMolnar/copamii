@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Copamii</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .api-section {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            border: 1px solid #334155;
+        }
+        .api-section h2 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+        .endpoint {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #3b82f6;
+        }
+        .method {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 1rem;
+        }
+        .method.get { background: #10b981; color: white; }
+        .method.post { background: #3b82f6; color: white; }
+        .method.put { background: #f59e0b; color: white; }
+        .method.delete { background: #ef4444; color: white; }
+        .url {
+            font-family: monospace;
+            background: #1e293b;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+        }
+        .response {
+            background: #1e293b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .auth-note {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .auth-note h4 {
+            color: #f59e0b;
+            margin: 0 0 0.5rem 0;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #334155;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+        }
+        .code-block {
+            background: #1e293b;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 API REST Documentation - Copamii</h1>
+    
+    <div class="api-section">
+        <h2>📋 Vue d'ensemble</h2>
+        <p>L'API REST de Copamii permet d'accéder aux données de la plateforme via des endpoints JSON. Toutes les routes nécessitent une authentification via Sanctum.</p>
+        
+        <div class="auth-note">
+            <h4>🔐 Authentification</h4>
+            <p>Toutes les routes protégées nécessitent un token d'authentification dans l'en-tête :</p>
+            <div class="code-block">Authorization: Bearer {token}</div>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <h2>🛍️ Produits API</h2>
+        
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/products</h3>
+            <div class="url">GET /api/products?type=vente&search=velo&min_price=0&max_price=100</div>
+            <p>Récupère la liste des produits avec filtres optionnels</p>
+            <h4>Paramètres de requête :</h4>
+            <ul>
+                <li><code>type</code> : vente, achat, don</li>
+                <li><code>category</code> : catégorie du produit</li>
+                <li><code>min_price</code> / <code>max_price</code> : fourchette de prix</li>
+                <li><code>search</code> : recherche textuelle</li>
+                <li><code>page</code> : numéro de page (pagination)</li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> /api/products</h3>
+            <div class="url">POST /api/products</div>
+            <p>Crée un nouveau produit (authentification requise)</p>
+            <h4>Corps de la requête :</h4>
+            <div class="code-block">{
+  "title": "Vélo de ville",
+  "description": "Vélo en bon état",
+  "price": 150,
+  "type": "vente",
+  "category": "transport",
+  "condition": "bon état"
+}</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/products/{id}</h3>
+            <div class="url">GET /api/products/1</div>
+            <p>Récupère un produit spécifique</p>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method put">PUT</span> /api/products/{id}</h3>
+            <div class="url">PUT /api/products/1</div>
+            <p>Met à jour un produit (propriétaire uniquement)</p>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method delete">DELETE</span> /api/products/{id}</h3>
+            <div class="url">DELETE /api/products/1</div>
+            <p>Supprime un produit (propriétaire uniquement)</p>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <h2>🎯 Services API</h2>
+        
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/services</h3>
+            <div class="url">GET /api/services?type=cours&role=prestataire</div>
+            <p>Récupère la liste des services avec filtres</p>
+            <h4>Paramètres de requête :</h4>
+            <ul>
+                <li><code>type</code> : cours, pitch, mentoring, traduction, autre</li>
+                <li><code>role</code> : client, prestataire</li>
+                <li><code>min_price</code> / <code>max_price</code> : fourchette de prix</li>
+                <li><code>search</code> : recherche textuelle</li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> /api/services</h3>
+            <div class="url">POST /api/services</div>
+            <p>Crée un nouveau service (authentification requise)</p>
+            <h4>Corps de la requête :</h4>
+            <div class="code-block">{
+  "name": "Cours de piano",
+  "description": "Cours pour débutants",
+  "price": 30,
+  "type": "cours",
+  "role": "prestataire",
+  "location": "Paris"
+}</div>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <h2>🚗 Covoiturage API</h2>
+        
+        <div class="endpoint">
+            <h3><span class="method get">GET</span> /api/rides</h3>
+            <div class="url">GET /api/rides?departure=Paris&destination=Versailles&date=2024-01-20</div>
+            <p>Récupère la liste des trajets avec filtres</p>
+            <h4>Paramètres de requête :</h4>
+            <ul>
+                <li><code>departure</code> : lieu de départ</li>
+                <li><code>destination</code> : lieu d'arrivée</li>
+                <li><code>date</code> : date du trajet</li>
+                <li><code>min_price</code> / <code>max_price</code> : fourchette de prix</li>
+                <li><code>available_only</code> : uniquement les trajets avec places</li>
+            </ul>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> /api/rides</h3>
+            <div class="url">POST /api/rides</div>
+            <p>Crée un nouveau trajet (authentification requise)</p>
+            <h4>Corps de la requête :</h4>
+            <div class="code-block">{
+  "departure": "Paris",
+  "destination": "Versailles",
+  "date": "2024-01-20",
+  "time": "08:00",
+  "available_seats": 3,
+  "price": 8,
+  "description": "Trajet quotidien"
+}</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method post">POST</span> /api/rides/{id}/join</h3>
+            <div class="url">POST /api/rides/1/join</div>
+            <p>Rejoint un trajet (authentification requise)</p>
+            <h4>Corps de la requête :</h4>
+            <div class="code-block">{
+  "passenger_name": "Jean Dupont",
+  "phone": "0123456789"
+}</div>
+        </div>
+
+        <div class="endpoint">
+            <h3><span class="method delete">DELETE</span> /api/rides/{id}/leave</h3>
+            <div class="url">DELETE /api/rides/1/leave</div>
+            <p>Quitte un trajet (authentification requise)</p>
+        </div>
+    </div>
+
+    <div class="api-section">
+        <h2>📊 Format des Réponses</h2>
+        
+        <h3>Réponse de succès :</h3>
+        <div class="response">{
+  "success": true,
+  "data": {
+    "id": 1,
+    "title": "Vélo de ville",
+    "description": "Vélo en bon état",
+    "price": 150.00,
+    "type": "vente",
+    "user": {
+      "id": 1,
+      "name": "Jean Dupont",
+      "email": "jean@example.com"
+    },
+    "created_at": "2024-01-15T10:30:00.000000Z"
+  },
+  "message": "Produit récupéré avec succès"
+}</div>
+
+        <h3>Réponse d'erreur :</h3>
+        <div class="response">{
+  "success": false,
+  "message": "Non autorisé",
+  "errors": {
+    "title": ["Le titre est obligatoire"]
+  }
+}</div>
+    </div>
+
+    <div class="api-section">
+        <h2>🔧 Codes de Statut HTTP</h2>
+        <ul>
+            <li><strong>200</strong> : Succès</li>
+            <li><strong>201</strong> : Créé avec succès</li>
+            <li><strong>400</strong> : Requête invalide</li>
+            <li><strong>401</strong> : Non authentifié</li>
+            <li><strong>403</strong> : Non autorisé</li>
+            <li><strong>404</strong> : Ressource non trouvée</li>
+            <li><strong>422</strong> : Erreur de validation</li>
+            <li><strong>500</strong> : Erreur serveur</li>
+        </ul>
+    </div>
+
+    <div class="api-section">
+        <h2>🚀 Fonctionnalités Avancées</h2>
+        <ul class="feature-list">
+            <li><strong>Pagination automatique</strong> : Toutes les listes sont paginées</li>
+            <li><strong>Filtres avancés</strong> : Recherche, prix, dates, types</li>
+            <li><strong>Relations incluses</strong> : Utilisateurs, passagers automatiquement chargés</li>
+            <li><strong>Validation robuste</strong> : Tous les champs sont validés</li>
+            <li><strong>Sécurité</strong> : Seuls les propriétaires peuvent modifier leurs données</li>
+            <li><strong>Coordonnées GPS</strong> : Calcul automatique pour les trajets</li>
+            <li><strong>Gestion des places</strong> : Vérification automatique des disponibilités</li>
+        </ul>
+    </div>
+
+    <div class="api-section">
+        <h2>📱 Exemples d'Utilisation</h2>
+        
+        <h3>JavaScript (Fetch API) :</h3>
+        <div class="code-block">// Récupérer les produits
+fetch('/api/products?type=vente&search=velo', {
+  headers: {
+    'Authorization': 'Bearer ' + token,
+    'Content-Type': 'application/json'
+  }
+})
+.then(response => response.json())
+.then(data => console.log(data));
+
+// Créer un produit
+fetch('/api/products', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer ' + token,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    title: 'Vélo de ville',
+    description: 'Vélo en bon état',
+    price: 150,
+    type: 'vente'
+  })
+})
+.then(response => response.json())
+.then(data => console.log(data));</div>
+
+        <h3>cURL :</h3>
+        <div class="code-block"># Récupérer les trajets
+curl -H "Authorization: Bearer {token}" \
+     -H "Content-Type: application/json" \
+     "http://localhost:8000/api/rides?departure=Paris&available_only=true"
+
+# Rejoindre un trajet
+curl -X POST \
+     -H "Authorization: Bearer {token}" \
+     -H "Content-Type: application/json" \
+     -d '{"passenger_name": "Jean Dupont", "phone": "0123456789"}' \
+     "http://localhost:8000/api/rides/1/join"</div>
+    </div>
+
+    <div class="api-section">
+        <h2>🔗 Liens Utiles</h2>
+        <ul>
+            <li><a href="http://localhost:8000" style="color: #60a5fa;">🏠 Application Web</a></li>
+            <li><a href="http://localhost:8000/api/products" style="color: #60a5fa;">🛍️ Test API Produits</a></li>
+            <li><a href="http://localhost:8000/api/services" style="color: #60a5fa;">🎯 Test API Services</a></li>
+            <li><a href="http://localhost:8000/api/rides" style="color: #60a5fa;">🚗 Test API Trajets</a></li>
+        </ul>
+    </div>
+</body>
+</html>

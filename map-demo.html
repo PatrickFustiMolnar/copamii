@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Interactive - Copamii</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .demo-section {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 15px;
+            border: 1px solid #334155;
+        }
+        .demo-section h2 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #334155;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+        }
+        .demo-link {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 10px 5px;
+            transition: background-color 0.3s;
+        }
+        .demo-link:hover {
+            background: #2563eb;
+        }
+        .highlight {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+            margin: 1rem 0;
+        }
+        .map-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .map-feature {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+        .map-feature h3 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+        .route-example {
+            background: #1e293b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #10b981;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗺️ Carte Interactive avec Tracés d'Itinéraires</h1>
+    
+    <div class="demo-section">
+        <h2>🎯 Nouvelle Carte Régionale</h2>
+        <ul class="feature-list">
+            <li>Centrée sur l'Île-de-France et ses environs</li>
+            <li>Zoom optimisé pour voir les trajets locaux</li>
+            <li>Villes de la région parisienne</li>
+            <li>Prix adaptés aux trajets courts</li>
+        </ul>
+        <div class="highlight">
+            <strong>Région couverte :</strong> Paris, Versailles, Orly, Créteil, Boulogne-Billancourt, Nanterre, Saint-Germain-en-Laye, Rambouillet, Fontainebleau
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🛣️ Tracés d'Itinéraires</h2>
+        <ul class="feature-list">
+            <li>Lignes directes entre départ et destination</li>
+            <li>Couleurs selon la disponibilité (vert/rouge)</li>
+            <li>Marqueurs de départ avec nombre de places</li>
+            <li>Marqueurs d'arrivée avec drapeau 🏁</li>
+            <li>Traits visuels pour suivre l'itinéraire</li>
+        </ul>
+    </div>
+
+    <div class="map-features">
+        <div class="map-feature">
+            <h3>📍 Marqueurs de Départ</h3>
+            <p>Cercles colorés avec le nombre de places disponibles</p>
+            <ul>
+                <li>🟢 Vert : Places disponibles</li>
+                <li>🔴 Rouge : Trajet complet</li>
+            </ul>
+        </div>
+        
+        <div class="map-feature">
+            <h3>🏁 Marqueurs d'Arrivée</h3>
+            <p>Drapeaux violets pour identifier les destinations</p>
+            <ul>
+                <li>Position exacte de l'arrivée</li>
+                <li>Visuellement distincts du départ</li>
+            </ul>
+        </div>
+        
+        <div class="map-feature">
+            <h3>🛣️ Lignes d'Itinéraire</h3>
+            <p>Traits reliant départ et destination</p>
+            <ul>
+                <li>Bleu : Trajets disponibles</li>
+                <li>Rouge : Trajets complets</li>
+                <li>Épaisseur de 4px pour visibilité</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🚗 Exemples de Trajets</h2>
+        <div class="route-example">
+            <h4>Paris → Versailles</h4>
+            <p><strong>Prix :</strong> 8€ | <strong>Places :</strong> 3 | <strong>Heure :</strong> 08:00</p>
+        </div>
+        <div class="route-example">
+            <h4>Paris → Orly</h4>
+            <p><strong>Prix :</strong> 12€ | <strong>Places :</strong> 2 | <strong>Heure :</strong> 14:30</p>
+        </div>
+        <div class="route-example">
+            <h4>Versailles → Saint-Germain-en-Laye</h4>
+            <p><strong>Prix :</strong> 5€ | <strong>Places :</strong> 1 | <strong>Heure :</strong> 10:15</p>
+        </div>
+        <div class="route-example">
+            <h4>Paris → Fontainebleau</h4>
+            <p><strong>Prix :</strong> 15€ | <strong>Places :</strong> 2 | <strong>Heure :</strong> 13:30</p>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎮 Contrôles de la Carte</h2>
+        <ul class="feature-list">
+            <li><strong>Tous les trajets :</strong> Affiche tous les trajets avec leurs itinéraires</li>
+            <li><strong>Places disponibles :</strong> Filtre uniquement les trajets avec des places</li>
+            <li><strong>Centrer la carte :</strong> Retourne à la vue d'ensemble de l'Île-de-France</li>
+            <li><strong>Zoom et déplacement :</strong> Navigation libre sur la carte</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>💡 Fonctionnalités Interactives</h2>
+        <ul class="feature-list">
+            <li>Cliquez sur les marqueurs pour voir les détails</li>
+            <li>Bouton "Rejoindre" directement dans les popups</li>
+            <li>Informations complètes : date, heure, conducteur, prix</li>
+            <li>Mise à jour en temps réel des places disponibles</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>🚀 Test de la Carte</h2>
+        <p>Explorez la nouvelle carte interactive avec les tracés d'itinéraires :</p>
+        <a href="http://localhost:8000/covoiturage" class="demo-link">🗺️ Voir la Carte Interactive</a>
+        <a href="http://localhost:8000" class="demo-link">🏠 Retour à l'Accueil</a>
+    </div>
+
+    <div class="demo-section">
+        <h2>🛠️ Technologies Utilisées</h2>
+        <ul class="feature-list">
+            <li><strong>Leaflet.js :</strong> Bibliothèque de cartes interactive</li>
+            <li><strong>OpenStreetMap :</strong> Tiles de carte gratuites</li>
+            <li><strong>L.polyline :</strong> Pour dessiner les itinéraires</li>
+            <li><strong>L.divIcon :</strong> Marqueurs personnalisés</li>
+            <li><strong>Coordonnées GPS :</strong> Positions exactes des villes</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>📱 Responsive Design</h2>
+        <ul class="feature-list">
+            <li>Adaptation automatique sur mobile</li>
+            <li>Contrôles tactiles optimisés</li>
+            <li>Zoom et déplacement fluides</li>
+            <li>Interface cohérente avec le thème sombre</li>
+        </ul>
+    </div>
+</body>
+</html>
